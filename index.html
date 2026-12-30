@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9a4fe0">
+  <title>Happy Birthday, Riya!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; font-family: "DM Sans", sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; overflow-x: hidden; position: relative;
+      display: grid; place-items: center; padding: 2rem 1.25rem;
+      color: #fff; background: linear-gradient(135deg, #6845c5 0%, #a34acb 48%, #f36b9c 100%);
+      background-attachment: fixed;
+    }
+    body::before, body::after { content: ""; position: fixed; z-index: 0; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    body::before { width: 22rem; height: 22rem; top: -9rem; left: -7rem; background: #ffb8d5; opacity: .19; }
+    body::after { width: 27rem; height: 27rem; bottom: -14rem; right: -9rem; background: #ffd76f; opacity: .15; }
+    .emoji-field, #confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .emoji-field { z-index: 1; }
+    #confetti-layer { z-index: 5; }
+    .float-emoji {
+      position: absolute; bottom: -3rem; left: var(--left); font-size: var(--size);
+      opacity: 0; animation: float-up var(--duration) linear var(--delay) infinite;
+      filter: drop-shadow(0 3px 5px #5b2b7730); user-select: none;
+    }
+    main { position: relative; z-index: 2; width: min(100%, 760px); }
+    .card {
+      padding: clamp(2rem, 6vw, 4.5rem); text-align: center; border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.38);
+      background: rgba(255,255,255,.16); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 70px rgba(48, 18, 89, .24), inset 0 1px rgba(255,255,255,.3);
+      animation: card-appear .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .eyebrow { margin: 0 0 1rem; font-size: .75rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #ffe5fa; }
+    h1 {
+      margin: 0; font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.7rem, 8vw, 5.5rem); line-height: 1.08; letter-spacing: -.045em;
+      color: #fffafc; text-wrap: balance;
+      text-shadow: 0 0 12px rgba(255,255,255,.7), 0 0 30px rgba(255,205,246,.72), 0 5px 30px rgba(83,22,118,.34);
+      animation: glow 2.8s ease-in-out infinite alternate;
+    }
+    .divider { display: flex; align-items: center; gap: .9rem; width: min(230px, 65%); margin: 1.8rem auto; color: #ffe29a; font-size: 1.2rem; }
+    .divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #ffffffb5); }
+    .divider::after { transform: rotate(180deg); }
+    .message { max-width: 530px; margin: 0 auto; color: rgba(255,255,255,.94); font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.85; }
+    .button {
+      margin-top: 2rem; padding: .95rem 1.7rem; border: 0; border-radius: 999px;
+      color: #713a98; background: linear-gradient(135deg, #fff9fd, #ffe3ef);
+      box-shadow: 0 8px 24px rgba(65,20,88,.24), inset 0 1px #fff;
+      font: 700 1rem "DM Sans", sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(65,20,88,.32), inset 0 1px #fff; }
+    .button:active { transform: translateY(0) scale(.98); }
+    .button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .wish-note { min-height: 1.5em; margin: .8rem 0 0; color: #fff7cc; font-size: .9rem; }
+    .confetti {
+      position: absolute; top: -20px; left: var(--x); width: var(--w); height: var(--h);
+      background: var(--color); border-radius: var(--radius); opacity: .95;
+      transform: rotate(var(--turn)); animation: confetti-fall var(--fall) cubic-bezier(.2,.65,.4,1) forwards;
+    }
+    @keyframes card-appear { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes glow { from { text-shadow: 0 0 10px #ffffff9c, 0 0 22px #ffc5f59c, 0 5px 30px #53167655; } to { text-shadow: 0 0 18px #fff, 0 0 42px #ffd0f5, 0 0 65px #ffd0f566; } }
+    @keyframes float-up { 0% { transform: translate3d(0,0,0) rotate(-12deg); opacity: 0; } 12% { opacity: .7; } 55% { transform: translate3d(22px,-55vh,0) rotate(12deg); } 88% { opacity: .65; } 100% { transform: translate3d(-12px,-112vh,0) rotate(-8deg); opacity: 0; } }
+    @keyframes confetti-fall { 0% { transform: translate3d(0,-10px,0) rotate(var(--turn)); opacity: 1; } 100% { transform: translate3d(var(--drift),110vh,0) rotate(calc(var(--turn) + 760deg)); opacity: .8; } }
+    @media (max-width: 480px) { body { padding: 1.25rem 1rem; } .card { border-radius: 24px; padding: 2.5rem 1.35rem; } .eyebrow { letter-spacing: .18em; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="emoji-field" aria-hidden="true"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <main>
+    <section class="card" aria-labelledby="birthday-heading">
+      <p class="eyebrow">Today is all about you</p>
+      <h1 id="birthday-heading">Happy Birthday Riya!</h1>
+      <div class="divider" aria-hidden="true">✦</div>
+      <p class="message">May your day be filled with the kind of joy that stays with you all year. Here’s to bright new adventures, big laughs, little surprises, and all the love you deserve. The world is a little more wonderful with you in it, Riya. Have the happiest birthday!</p>
+      <button class="button" id="wish-button" type="button">✨ Make a Wish ✨</button>
+      <p class="wish-note" id="wish-note" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const emojiField = document.querySelector('.emoji-field');
+      const emojis = ['🎂', '🎈', '🎁', '⭐', '💖'];
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Stagger a gentle stream of birthday emojis across the viewport.
+      function addFloatingEmoji() {
+        const item = document.createElement('span');
+        item.className = 'float-emoji';
+        item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        item.style.setProperty('--left', `${Math.random() * 100}%`);
+        item.style.setProperty('--size', `${1.1 + Math.random() * 1.2}rem`);
+        item.style.setProperty('--duration', `${9 + Math.random() * 8}s`);
+        item.style.setProperty('--delay', `${Math.random() * 2}s`);
+        emojiField.appendChild(item);
+        window.setTimeout(() => item.remove(), 19000);
+      }
+      if (!reducedMotion) {
+        for (let i = 0; i < 14; i++) {
+          const item = document.createElement('span');
+          item.className = 'float-emoji';
+          item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          item.style.setProperty('--left', `${Math.random() * 100}%`);
+          item.style.setProperty('--size', `${1.1 + Math.random() * 1.2}rem`);
+          item.style.setProperty('--duration', `${9 + Math.random() * 8}s`);
+          item.style.setProperty('--delay', `${-Math.random() * 16}s`);
+          emojiField.appendChild(item);
+        }
+        window.setInterval(addFloatingEmoji, 1100);
+      }
+
+      const layer = document.getElementById('confetti-layer');
+      const button = document.getElementById('wish-button');
+      const note = document.getElementById('wish-note');
+      const colors = ['#fff27a', '#ff85bd', '#9df5de', '#a9c8ff', '#ffffff', '#ffc16e', '#d8a5ff'];
+      let cleanupTimer;
+      button.addEventListener('click', () => {
+        // Remove the prior burst before creating another one.
+        layer.replaceChildren();
+        window.clearTimeout(cleanupTimer);
+        note.textContent = 'Your wish is on its way!';
+        if (reducedMotion) return;
+        const count = 130;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti';
+          piece.style.setProperty('--x', `${Math.random() * 100}%`);
+          piece.style.setProperty('--w', `${6 + Math.random() * 8}px`);
+          piece.style.setProperty('--h', `${8 + Math.random() * 10}px`);
+          piece.style.setProperty('--radius', Math.random() > .5 ? '50%' : '2px');
+          piece.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+          piece.style.setProperty('--fall', `${2.4 + Math.random() * 2}s`);
+          piece.style.setProperty('--drift', `${Math.random() * 180 - 90}px`);
+          piece.style.setProperty('--turn', `${Math.random() * 360}deg`);
+          piece.style.animationDelay = `${Math.random() * .35}s`;
+          fragment.appendChild(piece);
+        }
+        layer.appendChild(fragment);
+        cleanupTimer = window.setTimeout(() => layer.replaceChildren(), 5500);
+      });
+    })();
+  </script>
+</body>
+</html>
